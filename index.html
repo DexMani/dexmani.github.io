@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="DexMani transfers human-derived contact-conditioned manipulability evolution to dexterous robot rotation.">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:title" content="DexMani: Human-Derived Manipulability Guidance for Dexterous Rotation">
+    <meta property="og:description" content="A human-derived prior for contact-rich dexterous rotation.">
+    <title>DexMani | Dexterous Rotation</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <main>
+      <header class="hero container">
+        <p class="venue">AAAI 2027 Submission</p>
+        <h1>DexMani: Human-Derived Manipulability Guidance for Dexterous Rotation</h1>
+        <p class="authors">Anonymous Submission</p>
+        <p class="affiliation">Author and affiliation information will be released after the review period.</p>
+        <div class="links" aria-label="Project links">
+          <span class="link-button disabled" aria-disabled="true">Paper (under review)</span>
+          <a class="link-button" href="https://github.com/DexMani/dexmani.github.io" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </header>
+
+      <section class="project-video-section container narrow" aria-labelledby="project-overview-title">
+        <h2 id="project-overview-title">Project Overview</h2>
+        <!-- Replace this placeholder with the full project explainer video when it is ready. -->
+        <div class="video-frame project-video" data-video-slot="project-overview">
+          <div class="video-placeholder" aria-label="Reserved project overview video">Project video coming soon</div>
+        </div>
+      </section>
+
+      <section class="abstract container narrow" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Dexterous object rotation requires a robot hand to repeatedly release and remake contacts without dropping the object or stopping the rotation. We introduce <strong>DexMani</strong>, a demonstration-guided reinforcement learning framework that transfers contact-transition knowledge across hand morphologies. Rather than retargeting human poses, trajectories, or contact identities, DexMani learns how contact-conditioned rotational manipulability changes during successful human rotation. During robot training, each candidate action is evaluated using the target hand's own kinematics and active contacts, and a frozen energy prior provides residual action guidance. We evaluate DexMani on cap unscrewing, free object rotation, faucet turning, cross-hand cap twisting, and closed-loop real-robot deployment.</p>
+      </section>
+
+      <section class="project-overview container narrow" aria-label="DexMani overview">
+        <figure class="teaser">
+          <a href="assets/images/teaser.png" target="_blank" rel="noreferrer">
+            <img src="assets/images/teaser.png" alt="DexMani overview from human rotation data to manipulability guidance and downstream reinforcement learning">
+          </a>
+          <figcaption><strong>Overview.</strong> Human rotation demonstrations are distilled into a prior over contact-conditioned manipulability evolution. The frozen prior then guides reinforcement learning across rotation tasks and dexterous hand embodiments.</figcaption>
+        </figure>
+      </section>
+
+      <section class="container section" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <p class="section-intro method-intro">DexMani transfers contact-transition knowledge without retargeting human joint motion. It first learns an energy prior over contact-conditioned manipulability evolution from human visual-tactile demonstrations. During robot reinforcement learning, each candidate action is interpreted through the robot's own kinematics and active contacts, and the frozen prior supplies an energy-guided residual signal in the native action space.</p>
+        <figure class="wide-figure">
+          <a href="assets/images/method-pipeline.png" target="_blank" rel="noreferrer">
+            <img src="assets/images/method-pipeline.png" alt="DexMani pretraining from human demonstrations and energy-guided residual policy">
+          </a>
+          <figcaption><strong>DexMani pipeline.</strong> Human demonstrations supervise a manipulability-evolution energy prior; the frozen prior then guides the residual robot policy without reward shaping.</figcaption>
+        </figure>
+
+        <div class="method-cards" aria-label="DexMani method details">
+          <article class="method-card">
+            <span class="method-card-index">01</span>
+            <h3>Multimodal<br>demonstrations</h3>
+            <p>RGB observations, finger pose, global hand pose, and a tactile pressure array are synchronized during human rotation. These signals identify active contacts without treating human joint trajectories as robot references.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-card-index">02</span>
+            <h3>Manipulability<br>evolution prior</h3>
+            <p>Contact-aware hand kinematics yield a rotational manipulability descriptor at each time step. A contrastive energy model learns which short-horizon changes match successful human contact transitions.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-card-index">03</span>
+            <h3>Energy-guided<br>residual policy</h3>
+            <p>The robot maps candidate actions to changes in its own manipulability. The frozen prior prefers low-energy candidates and supplies a local residual hint, while the policy is optimized only with the task reward.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container section human-data-section" aria-labelledby="human-data-title">
+        <h2 id="human-data-title">Human Data Collection</h2>
+        <p class="section-intro human-data-intro">High-quality robot demonstrations are difficult to obtain for fast, contact-rich rotation, so we collect demonstrations directly from human participants. Synchronized RGB, hand pose, finger pose, and tactile pressure identify active contacts across more than 100,000 frames; human motions are never retargeted as robot actions.</p>
+        <div class="human-data-pair">
+          <figure>
+            <a href="assets/images/human-data.png" target="_blank" rel="noreferrer">
+              <img src="assets/images/human-data.png" alt="Human data collection system with pose and tactile sensing">
+            </a>
+            <figcaption><strong>Multimodal human-rotation collection.</strong> A Meta Quest 3 controller tracks global hand pose, a Manus Quantum MetaGlove captures finger joint pose, and a JQ Industries tactile glove records contact pressure. Together with RGB observations, these signals identify active contacts and compute contact-conditioned manipulability labels.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/images/human-rotation-objects.png" target="_blank" rel="noreferrer">
+              <img src="assets/images/human-rotation-objects.png" alt="Objects used for human rotation demonstrations">
+            </a>
+            <figcaption><strong>Object diversity in human data collection.</strong> Representative objects span varied shapes and contact geometries, exposing DexMani to diverse contact-rich rotation behaviors.</figcaption>
+          </figure>
+        </div>
+        <div class="human-videos" aria-labelledby="human-videos-title">
+          <h3 id="human-videos-title">Human Demonstration Videos</h3>
+          <p class="table-intro">Reserved windows for four multimodal human rotation demonstrations. Each clip will retain its original aspect ratio when added.</p>
+          <!-- Replace each placeholder with a native video element when its human demonstration clip is ready. -->
+          <div class="human-video-grid">
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="human-demonstration-01">
+                <div class="video-placeholder" aria-label="Reserved human demonstration video 1">Video coming soon</div>
+              </div>
+              <h4>Human Demonstration 01</h4>
+              <p>Multimodal rotation sequence</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="human-demonstration-02">
+                <div class="video-placeholder" aria-label="Reserved human demonstration video 2">Video coming soon</div>
+              </div>
+              <h4>Human Demonstration 02</h4>
+              <p>Multimodal rotation sequence</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="human-demonstration-03">
+                <div class="video-placeholder" aria-label="Reserved human demonstration video 3">Video coming soon</div>
+              </div>
+              <h4>Human Demonstration 03</h4>
+              <p>Multimodal rotation sequence</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="human-demonstration-04">
+                <div class="video-placeholder" aria-label="Reserved human demonstration video 4">Video coming soon</div>
+              </div>
+              <h4>Human Demonstration 04</h4>
+              <p>Multimodal rotation sequence</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section" aria-labelledby="results-title">
+        <h2 id="results-title">Experimental Results</h2>
+        <p class="section-intro">A single frozen human-derived prior is reused across three LEAP-hand rotation tasks. DexMani achieves the highest mean success rate in all six seen/unseen settings, including faucet turning, which is held out from human-prior pretraining.</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">Method</th>
+                <th colspan="2">Unscrew Cap</th>
+                <th colspan="2">Rotate Object</th>
+                <th colspan="2">Turn Faucet</th>
+                <th rowspan="2">Avg.</th>
+              </tr>
+              <tr>
+                <th>Seen</th><th>Unseen</th>
+                <th>Seen</th><th>Unseen</th>
+                <th>Seen</th><th>Unseen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>PPO</td><td>11.8&nbsp;&plusmn;&nbsp;2.1</td><td>5.0&nbsp;&plusmn;&nbsp;1.9</td><td>26.5&nbsp;&plusmn;&nbsp;0.7</td><td>21.5&nbsp;&plusmn;&nbsp;0.6</td><td>33.2&nbsp;&plusmn;&nbsp;3.5</td><td>20.5&nbsp;&plusmn;&nbsp;1.0</td><td>19.8</td></tr>
+              <tr><td>VT Pretraining</td><td>29.0&nbsp;&plusmn;&nbsp;1.5</td><td>12.7&nbsp;&plusmn;&nbsp;3.1</td><td>42.6&nbsp;&plusmn;&nbsp;1.4</td><td>34.0&nbsp;&plusmn;&nbsp;4.6</td><td>62.4&nbsp;&plusmn;&nbsp;4.7</td><td>53.5&nbsp;&plusmn;&nbsp;4.8</td><td>39.0</td></tr>
+              <tr><td>VTM</td><td>47.0&nbsp;&plusmn;&nbsp;0.9</td><td>27.8&nbsp;&plusmn;&nbsp;1.8</td><td>49.5&nbsp;&plusmn;&nbsp;3.0</td><td>37.9&nbsp;&plusmn;&nbsp;3.4</td><td>79.0&nbsp;&plusmn;&nbsp;1.2</td><td>70.1&nbsp;&plusmn;&nbsp;3.2</td><td>51.9</td></tr>
+              <tr><td>VTA</td><td>40.1&nbsp;&plusmn;&nbsp;0.8</td><td>25.1&nbsp;&plusmn;&nbsp;1.7</td><td>37.4&nbsp;&plusmn;&nbsp;5.8</td><td>20.3&nbsp;&plusmn;&nbsp;1.8</td><td>77.2&nbsp;&plusmn;&nbsp;2.2</td><td>63.5&nbsp;&plusmn;&nbsp;7.7</td><td>43.9</td></tr>
+              <tr><td>VTA-E</td><td>24.2&nbsp;&plusmn;&nbsp;2.0</td><td>11.6&nbsp;&plusmn;&nbsp;3.6</td><td>29.0&nbsp;&plusmn;&nbsp;6.3</td><td>19.1&nbsp;&plusmn;&nbsp;3.0</td><td>67.6&nbsp;&plusmn;&nbsp;1.9</td><td>42.0&nbsp;&plusmn;&nbsp;5.1</td><td>32.3</td></tr>
+              <tr class="ours"><td>DexMani</td><td>65.1&nbsp;&plusmn;&nbsp;2.4</td><td>39.3&nbsp;&plusmn;&nbsp;2.5</td><td>50.7&nbsp;&plusmn;&nbsp;2.2</td><td>39.2&nbsp;&plusmn;&nbsp;3.1</td><td>80.2&nbsp;&plusmn;&nbsp;2.0</td><td>70.3&nbsp;&plusmn;&nbsp;2.9</td><td>57.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption"><strong>Table 1: Guidance reuse across tasks and object generalization.</strong> Each task-split value is mean &plusmn; standard deviation of success rate (%) across three independent seeds. Avg. SR is the mean of the six task-split means.</p>
+
+        <div class="cross-hand-block" aria-labelledby="cross-hand-title">
+          <h3 id="cross-hand-title">Cross-Hand Cap Unscrewing</h3>
+          <p class="table-intro">The same frozen human-derived prior is reused across the Shadow, Allegro, and XHand platforms. A separate policy is trained in each hand-specific action space.</p>
+          <div class="table-scroll">
+            <table class="cross-hand-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th colspan="2">Shadow Hand</th>
+                  <th colspan="2">Allegro Hand</th>
+                  <th colspan="2">XHand</th>
+                  <th rowspan="2">Avg. SR</th>
+                </tr>
+                <tr>
+                  <th>Seen</th><th>Unseen</th>
+                  <th>Seen</th><th>Unseen</th>
+                  <th>Seen</th><th>Unseen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>PPO</td><td>20.8&nbsp;&plusmn;&nbsp;2.6</td><td>6.8&nbsp;&plusmn;&nbsp;2.6</td><td>11.8&nbsp;&plusmn;&nbsp;1.6</td><td>5.2&nbsp;&plusmn;&nbsp;2.4</td><td>32.5&nbsp;&plusmn;&nbsp;3.3</td><td>17.2&nbsp;&plusmn;&nbsp;1.6</td><td>15.7</td></tr>
+                <tr><td>VTM</td><td>66.4&nbsp;&plusmn;&nbsp;4.4</td><td>40.9&nbsp;&plusmn;&nbsp;9.2</td><td>24.3&nbsp;&plusmn;&nbsp;3.9</td><td>12.5&nbsp;&plusmn;&nbsp;4.2</td><td>58.0&nbsp;&plusmn;&nbsp;1.4</td><td>22.7&nbsp;&plusmn;&nbsp;8.4</td><td>37.5</td></tr>
+                <tr><td>VTA-E</td><td>52.7&nbsp;&plusmn;&nbsp;3.2</td><td>24.5&nbsp;&plusmn;&nbsp;6.7</td><td>17.6&nbsp;&plusmn;&nbsp;3.5</td><td>9.8&nbsp;&plusmn;&nbsp;1.7</td><td>45.2&nbsp;&plusmn;&nbsp;2.8</td><td>18.2&nbsp;&plusmn;&nbsp;7.5</td><td>28.0</td></tr>
+                <tr class="ours"><td>DexMani</td><td>70.0&nbsp;&plusmn;&nbsp;3.1</td><td>48.2&nbsp;&plusmn;&nbsp;4.8</td><td>34.6&nbsp;&plusmn;&nbsp;4.0</td><td>14.8&nbsp;&plusmn;&nbsp;2.3</td><td>63.4&nbsp;&plusmn;&nbsp;4.5</td><td>29.5&nbsp;&plusmn;&nbsp;1.9</td><td>43.4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption"><strong>Table 2: Cross-hand cap-unscrewing transfer.</strong> Each hand/setting value is mean &plusmn; standard deviation of success rate (%) across three seeds. Avg. SR is the mean of the six hand/split means.</p>
+        </div>
+
+        <div class="mechanism-ablation-section" aria-labelledby="ablation-title">
+          <h3 id="ablation-title">Mechanism Ablation</h3>
+          <p class="table-intro">The controlled variants keep the same training setup and differ only in their guidance signal. DexMani uses state-aligned, short-horizon manipulability-evolution guidance.</p>
+          <div class="mechanism-ablation-layout">
+            <figure class="mechanism-figure">
+              <a href="assets/images/learning-energy.png" target="_blank" rel="noreferrer">
+                <img src="assets/images/learning-energy.png" alt="Learning curve and action energy landscape">
+              </a>
+              <figcaption><strong>Mechanism analysis.</strong> DexMani learns faster and selects low-energy actions that align with the learned human prior.</figcaption>
+            </figure>
+            <div class="ablation-content">
+              <div class="table-scroll">
+                <table class="ablation-table">
+                  <thead>
+                    <tr>
+                      <th rowspan="2">Method</th>
+                      <th colspan="2">Unscrew Cap</th>
+                      <th colspan="2">Turn Faucet</th>
+                      <th rowspan="2">Avg. SR</th>
+                    </tr>
+                    <tr>
+                      <th>Seen</th><th>Unseen</th>
+                      <th>Seen</th><th>Unseen</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Zero Guidance</td><td>18.6</td><td>9.4</td><td>48.6</td><td>20.2</td><td>24.2</td></tr>
+                    <tr><td>Context-Shuffled</td><td>14.0</td><td>5.3</td><td>22.5</td><td>7.3</td><td>12.3</td></tr>
+                    <tr><td>Greedy-M</td><td>54.5</td><td>36.3</td><td>67.8</td><td>44.7</td><td>50.8</td></tr>
+                    <tr class="ours"><td>DexMani</td><td>65.1</td><td>39.3</td><td>80.2</td><td>70.3</td><td>63.7</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="caption"><strong>Table 3: Mechanism ablation.</strong> Values are mean success rate (%). The final manuscript reports means, but not standard deviations, for this controlled ablation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quality-block" aria-labelledby="quality-title">
+          <h3 id="quality-title">Execution Quality and Smoothness</h3>
+          <p class="table-intro">We measure task-aligned rotational capability with TCI and motion smoothness with log dimensionless jerk (LDLJ) and spectral arc length (SPARC). Higher values indicate better performance for all three metrics.</p>
+          <div class="table-scroll">
+            <table class="quality-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th colspan="3">Unscrew Cap</th>
+                  <th colspan="3">Rotate Object</th>
+                  <th colspan="3">Turn Faucet</th>
+                </tr>
+                <tr>
+                  <th>TCI &uarr;</th><th>LDLJ &uarr;</th><th>SPARC &uarr;</th>
+                  <th>TCI &uarr;</th><th>LDLJ &uarr;</th><th>SPARC &uarr;</th>
+                  <th>TCI &uarr;</th><th>LDLJ &uarr;</th><th>SPARC &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>PPO</td><td>0.29&nbsp;&plusmn;&nbsp;0.11</td><td>-25.6&nbsp;&plusmn;&nbsp;1.4</td><td>-6.0&nbsp;&plusmn;&nbsp;0.5</td><td>0.43&nbsp;&plusmn;&nbsp;0.11</td><td>-14.5&nbsp;&plusmn;&nbsp;0.1</td><td>-2.6&nbsp;&plusmn;&nbsp;0.2</td><td>0.22&nbsp;&plusmn;&nbsp;0.05</td><td>-23.2&nbsp;&plusmn;&nbsp;2.3</td><td>-4.8&nbsp;&plusmn;&nbsp;0.8</td></tr>
+                <tr><td>VT Pretrain</td><td>0.41&nbsp;&plusmn;&nbsp;0.13</td><td>-24.5&nbsp;&plusmn;&nbsp;1.1</td><td>-5.5&nbsp;&plusmn;&nbsp;0.6</td><td>0.41&nbsp;&plusmn;&nbsp;0.23</td><td>-14.4&nbsp;&plusmn;&nbsp;0.1</td><td>-2.8&nbsp;&plusmn;&nbsp;0.2</td><td>0.23&nbsp;&plusmn;&nbsp;0.06</td><td>-23.2&nbsp;&plusmn;&nbsp;2.0</td><td>-4.5&nbsp;&plusmn;&nbsp;0.9</td></tr>
+                <tr><td>VTM</td><td>0.44&nbsp;&plusmn;&nbsp;0.17</td><td>-24.1&nbsp;&plusmn;&nbsp;0.8</td><td>-5.3&nbsp;&plusmn;&nbsp;0.7</td><td>0.26&nbsp;&plusmn;&nbsp;0.18</td><td>-15.5&nbsp;&plusmn;&nbsp;0.8</td><td>-3.3&nbsp;&plusmn;&nbsp;0.3</td><td>0.27&nbsp;&plusmn;&nbsp;0.15</td><td>-23.4&nbsp;&plusmn;&nbsp;1.8</td><td>-4.4&nbsp;&plusmn;&nbsp;0.4</td></tr>
+                <tr><td>VTA</td><td>0.45&nbsp;&plusmn;&nbsp;0.12</td><td>-23.7&nbsp;&plusmn;&nbsp;1.6</td><td>-5.0&nbsp;&plusmn;&nbsp;0.1</td><td>0.29&nbsp;&plusmn;&nbsp;0.09</td><td>-15.6&nbsp;&plusmn;&nbsp;0.9</td><td>-3.1&nbsp;&plusmn;&nbsp;0.2</td><td>0.23&nbsp;&plusmn;&nbsp;0.04</td><td>-23.9&nbsp;&plusmn;&nbsp;2.4</td><td>-4.1&nbsp;&plusmn;&nbsp;1.2</td></tr>
+                <tr><td>VTA-E</td><td>0.43&nbsp;&plusmn;&nbsp;0.05</td><td>-23.6&nbsp;&plusmn;&nbsp;0.4</td><td>-5.0&nbsp;&plusmn;&nbsp;0.3</td><td>0.23&nbsp;&plusmn;&nbsp;0.10</td><td>-13.9&nbsp;&plusmn;&nbsp;0.2</td><td>-2.8&nbsp;&plusmn;&nbsp;0.5</td><td>0.20&nbsp;&plusmn;&nbsp;0.02</td><td>-24.8&nbsp;&plusmn;&nbsp;0.4</td><td>-4.5&nbsp;&plusmn;&nbsp;0.8</td></tr>
+                <tr class="ours"><td>DexMani</td><td>0.50&nbsp;&plusmn;&nbsp;0.13</td><td>-23.1&nbsp;&plusmn;&nbsp;0.5</td><td>-4.5&nbsp;&plusmn;&nbsp;0.4</td><td>0.36&nbsp;&plusmn;&nbsp;0.05</td><td>-11.9&nbsp;&plusmn;&nbsp;1.8</td><td>-2.3&nbsp;&plusmn;&nbsp;0.7</td><td>0.28&nbsp;&plusmn;&nbsp;0.07</td><td>-22.4&nbsp;&plusmn;&nbsp;0.5</td><td>-3.9&nbsp;&plusmn;&nbsp;0.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption"><strong>Table 4: Quantitative comparison of execution quality and efficiency.</strong> Every entry is reported as mean &plusmn; standard deviation; the columns span three dexterous rotation tasks on the LEAP hand.</p>
+        </div>
+
+        <div class="task-videos" aria-labelledby="task-videos-title">
+          <h3 id="task-videos-title">Task Videos</h3>
+          <p class="table-intro">Reserved windows for six task demonstrations. Each clip will be added in its original aspect ratio when it is available.</p>
+          <!-- Replace each placeholder with a native video element when its task clip is ready. -->
+          <div class="video-grid">
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="unscrew-seen">
+                <div class="video-placeholder" aria-label="Reserved video for Unscrew Cap seen objects">Video coming soon</div>
+              </div>
+              <h4>Unscrew Cap</h4>
+              <p>Seen objects</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="unscrew-unseen">
+                <div class="video-placeholder" aria-label="Reserved video for Unscrew Cap unseen objects">Video coming soon</div>
+              </div>
+              <h4>Unscrew Cap</h4>
+              <p>Unseen objects</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="rotate-seen">
+                <div class="video-placeholder" aria-label="Reserved video for Rotate Object seen objects">Video coming soon</div>
+              </div>
+              <h4>Rotate Object</h4>
+              <p>Seen objects</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="rotate-unseen">
+                <div class="video-placeholder" aria-label="Reserved video for Rotate Object unseen objects">Video coming soon</div>
+              </div>
+              <h4>Rotate Object</h4>
+              <p>Unseen objects</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="faucet-seen">
+                <div class="video-placeholder" aria-label="Reserved video for Turn Faucet seen objects">Video coming soon</div>
+              </div>
+              <h4>Turn Faucet</h4>
+              <p>Seen objects</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="faucet-unseen">
+                <div class="video-placeholder" aria-label="Reserved video for Turn Faucet unseen objects">Video coming soon</div>
+              </div>
+              <h4>Turn Faucet</h4>
+              <p>Unseen objects</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section" aria-labelledby="hardware-title">
+        <h2 id="hardware-title">Real-World Deployment</h2>
+        <div class="hardware-layout">
+          <figure>
+            <a href="assets/images/real-world.png" target="_blank" rel="noreferrer">
+              <img src="assets/images/real-world.png" alt="Physical LEAP Hand on xArm executing dexterous rotation">
+            </a>
+            <figcaption><strong>Closed-loop hardware demonstration.</strong> A 16-DoF LEAP Hand is mounted on a 6-DoF xArm and controlled at 20 Hz with visual, tactile, and proprioceptive observations.</figcaption>
+          </figure>
+          <div class="hardware-copy">
+            <p>We deploy DexMani on a physical LEAP Hand with TwinTac tactile sensors. The policy receives binarized tactile input and predicts joint-position targets online.</p>
+            <dl>
+              <div><dt>Unscrew Cap</dt><dd>6 / 10</dd></div>
+              <div><dt>Rotate Object</dt><dd>3 / 10</dd></div>
+              <div><dt>Turn Faucet</dt><dd>1 / 10</dd></div>
+            </dl>
+            <p class="small-note">These experiments establish qualitative closed-loop feasibility under sensing and dynamics mismatch; they are not presented as a new sim-to-real benchmark.</p>
+          </div>
+        </div>
+        <div class="real-videos" aria-labelledby="real-videos-title">
+          <h3 id="real-videos-title">Successful Real-World Videos</h3>
+          <p class="table-intro">Select a task to view its successful closed-loop execution on the physical LEAP Hand. The corrected dual-view layout places the upright overhead view on the left and the front view on the right.</p>
+          <div class="task-video-selector">
+            <label for="real-task-video-select">Choose a task</label>
+            <select id="real-task-video-select">
+              <option value="assets/videos/real-bottlecap.mp4">Unscrew Cap</option>
+              <option value="assets/videos/real-object.mp4">Rotate Object</option>
+              <option value="assets/videos/real-faucet.mp4">Turn Faucet</option>
+            </select>
+          </div>
+          <div class="task-video-player">
+            <video id="real-task-video-player" controls preload="metadata" playsinline>
+              <source src="assets/videos/real-bottlecap.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+          </div>
+          <p id="real-task-video-status" class="task-video-status" aria-live="polite">Unscrew Cap selected.</p>
+        </div>
+      </section>
+
+      <section class="container citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">Citation</h2>
+        <p>Archival citation information will be released after review. The current anonymous citation can be copied below.</p>
+        <div class="citation-box">
+          <pre id="citation-text">@misc{dexmani2027,
+  title = {DexMani: Human-Derived Manipulability Guidance for Dexterous Rotation},
+  author = {Anonymous Authors},
+  year = {2027},
+  note = {Anonymous submission}
+}</pre>
+          <button type="button" data-copy-target="citation-text">Copy</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p>DexMani: Human-Derived Manipulability Guidance for Dexterous Rotation</p>
+      <a href="#top">Back to top</a>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
