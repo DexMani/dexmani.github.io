@@ -9,27 +9,43 @@
     <meta property="og:description" content="A human-derived prior for contact-rich dexterous rotation.">
     <title>DexMani | Dexterous Rotation</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20260801-5">
     <script src="script.js" defer></script>
   </head>
   <body id="top">
     <main>
       <header class="hero container">
-        <p class="venue">AAAI 2027 Submission</p>
         <h1>DexMani: Human-Derived Manipulability Guidance for Dexterous Rotation</h1>
-        <p class="authors">Anonymous Submission</p>
-        <p class="affiliation">Author and affiliation information will be released after the review period.</p>
+        <p class="authors">
+          Xiaoyang Chen<sup aria-label="Equal contribution">1,2,3*</sup>,
+          Shengcheng Luo<sup aria-label="Equal contribution">2,3*</sup>,
+          Haoran Guo<sup aria-label="Equal contribution">2</sup>, Jiaming Jiang<sup aria-label="Equal contribution">2,3</sup>, Wanlin Li<sup aria-label="Equal contribution">3</sup>,
+          Ziyuan Jiao<sup aria-label="Corresponding author">3,4&dagger;</sup>,
+          Chenxi Xiao<sup aria-label="Corresponding author">2&dagger;</sup>
+        </p>
+        <p class="affiliation">
+          <span><sup>1</sup> Shanghai Jiao Tong University</span>
+          <span><sup>2</sup> ShanghaiTech University</span>
+          <span><sup>3</sup> Beijing Institute for General Artificial Intelligence (BIGAI)</span>
+          <span><sup>4</sup> Beihang University</span>
+        </p>
+        <p class="author-notes">
+          <span><sup>*</sup> Equal contribution</span>
+          <span><sup>&dagger;</sup> Corresponding authors</span>
+        </p>
         <div class="links" aria-label="Project links">
-          <span class="link-button disabled" aria-disabled="true">Paper (under review)</span>
-          <a class="link-button" href="https://github.com/DexMani/dexmani.github.io" target="_blank" rel="noreferrer">GitHub</a>
+          <!-- <span class="link-button disabled" aria-disabled="true">Paper (under review)</span> -->
+          <!-- <a class="link-button" href="https://github.com/DexMani/dexmani.github.io" target="_blank" rel="noreferrer">GitHub</a> -->
         </div>
       </header>
 
       <section class="project-video-section container narrow" aria-labelledby="project-overview-title">
         <h2 id="project-overview-title">Project Overview</h2>
-        <!-- Replace this placeholder with the full project explainer video when it is ready. -->
         <div class="video-frame project-video" data-video-slot="project-overview">
-          <div class="video-placeholder" aria-label="Reserved project overview video">Project video coming soon</div>
+          <video controls preload="metadata" playsinline aria-label="DexMani project overview video">
+            <source src="assets/videos/project-overview.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
         </div>
       </section>
 
@@ -95,36 +111,31 @@
         </div>
         <div class="human-videos" aria-labelledby="human-videos-title">
           <h3 id="human-videos-title">Human Demonstration Videos</h3>
-          <p class="table-intro">Reserved windows for four multimodal human rotation demonstrations. Each clip will retain its original aspect ratio when added.</p>
-          <!-- Replace each placeholder with a native video element when its human demonstration clip is ready. -->
+          <p class="table-intro">Three multimodal human rotation demonstrations used to learn the contact-conditioned manipulability prior.</p>
           <div class="human-video-grid">
             <article class="video-card">
               <div class="video-frame" data-video-slot="human-demonstration-01">
-                <div class="video-placeholder" aria-label="Reserved human demonstration video 1">Video coming soon</div>
+                <video controls preload="metadata" playsinline aria-label="Human rotation demonstration 1">
+                  <source src="assets/videos/human-demonstration-01.mp4?v=20260801" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
               </div>
-              <h4>Human Demonstration 01</h4>
-              <p>Multimodal rotation sequence</p>
             </article>
             <article class="video-card">
               <div class="video-frame" data-video-slot="human-demonstration-02">
-                <div class="video-placeholder" aria-label="Reserved human demonstration video 2">Video coming soon</div>
+                <video controls preload="metadata" playsinline aria-label="Human rotation demonstration 2">
+                  <source src="assets/videos/human-demonstration-02.mp4?v=20260801" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
               </div>
-              <h4>Human Demonstration 02</h4>
-              <p>Multimodal rotation sequence</p>
             </article>
             <article class="video-card">
               <div class="video-frame" data-video-slot="human-demonstration-03">
-                <div class="video-placeholder" aria-label="Reserved human demonstration video 3">Video coming soon</div>
+                <video controls preload="metadata" playsinline aria-label="Human rotation demonstration 3">
+                  <source src="assets/videos/human-demonstration-03.mp4?v=20260801" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
               </div>
-              <h4>Human Demonstration 03</h4>
-              <p>Multimodal rotation sequence</p>
-            </article>
-            <article class="video-card">
-              <div class="video-frame" data-video-slot="human-demonstration-04">
-                <div class="video-placeholder" aria-label="Reserved human demonstration video 4">Video coming soon</div>
-              </div>
-              <h4>Human Demonstration 04</h4>
-              <p>Multimodal rotation sequence</p>
             </article>
           </div>
         </div>
@@ -162,6 +173,43 @@
         </div>
         <p class="caption"><strong>Table 1: Guidance reuse across tasks and object generalization.</strong> Each task-split value is mean &plusmn; standard deviation of success rate (%) across three independent seeds. Avg. SR is the mean of the six task-split means.</p>
 
+        <div class="task-videos" aria-labelledby="leap-task-videos-title">
+          <h3 id="leap-task-videos-title">LEAP Hand Task Videos</h3>
+          <p class="table-intro">DexMani executions across the three LEAP Hand rotation tasks.</p>
+          <div class="video-grid">
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="leap-unscrew-cap">
+                <video controls preload="metadata" playsinline aria-label="LEAP Hand unscrewing a cap">
+                  <source src="assets/videos/leap-unscrew-cap.mp4?v=20260801-h264" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
+              </div>
+              <h4>Unscrew Cap</h4>
+              <p>LEAP Hand</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="leap-rotate-object">
+                <video controls preload="metadata" playsinline aria-label="LEAP Hand rotating an object">
+                  <source src="assets/videos/leap-rotate-object.mp4?v=20260801-h264" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
+              </div>
+              <h4>Rotate Object</h4>
+              <p>LEAP Hand</p>
+            </article>
+            <article class="video-card">
+              <div class="video-frame" data-video-slot="leap-turn-faucet">
+                <video controls preload="metadata" playsinline aria-label="LEAP Hand turning a faucet">
+                  <source src="assets/videos/leap-turn-faucet.mp4?v=20260801-h264" type="video/mp4">
+                  Your browser does not support embedded video.
+                </video>
+              </div>
+              <h4>Turn Faucet</h4>
+              <p>LEAP Hand</p>
+            </article>
+          </div>
+        </div>
+
         <div class="cross-hand-block" aria-labelledby="cross-hand-title">
           <h3 id="cross-hand-title">Cross-Hand Cap Unscrewing</h3>
           <p class="table-intro">The same frozen human-derived prior is reused across the Shadow, Allegro, and XHand platforms. A separate policy is trained in each hand-specific action space.</p>
@@ -190,6 +238,42 @@
             </table>
           </div>
           <p class="caption"><strong>Table 2: Cross-hand cap-unscrewing transfer.</strong> Each hand/setting value is mean &plusmn; standard deviation of success rate (%) across three seeds. Avg. SR is the mean of the six hand/split means.</p>
+          <div class="task-videos cross-hand-videos" aria-labelledby="cross-hand-videos-title">
+            <h3 id="cross-hand-videos-title">Cross-Hand Videos</h3>
+            <p class="table-intro">Cap-unscrewing executions using the same frozen human-derived prior across three hand embodiments.</p>
+            <div class="video-grid">
+              <article class="video-card">
+                <div class="video-frame" data-video-slot="shadow-unscrew-cap">
+                  <video controls preload="metadata" playsinline aria-label="Shadow Hand unscrewing a cap">
+                    <source src="assets/videos/shadow-unscrew-cap.mp4?v=20260801-h264" type="video/mp4">
+                    Your browser does not support embedded video.
+                  </video>
+                </div>
+                <h4>Shadow Hand</h4>
+                <p>Unscrew Cap</p>
+              </article>
+              <article class="video-card">
+                <div class="video-frame" data-video-slot="allegro-unscrew-cap">
+                  <video controls preload="metadata" playsinline aria-label="Allegro Hand unscrewing a cap">
+                    <source src="assets/videos/allegro-unscrew-cap.mp4?v=20260801-h264" type="video/mp4">
+                    Your browser does not support embedded video.
+                  </video>
+                </div>
+                <h4>Allegro Hand</h4>
+                <p>Unscrew Cap</p>
+              </article>
+              <article class="video-card">
+                <div class="video-frame" data-video-slot="xhand-unscrew-cap">
+                  <video controls preload="metadata" playsinline aria-label="XHand unscrewing a cap">
+                    <source src="assets/videos/xhand-unscrew-cap.mp4?v=20260801-h264" type="video/mp4">
+                    Your browser does not support embedded video.
+                  </video>
+                </div>
+                <h4>XHand</h4>
+                <p>Unscrew Cap</p>
+              </article>
+            </div>
+          </div>
         </div>
 
         <div class="mechanism-ablation-section" aria-labelledby="ablation-title">
@@ -261,55 +345,6 @@
           <p class="caption"><strong>Table 4: Quantitative comparison of execution quality and efficiency.</strong> Every entry is reported as mean &plusmn; standard deviation; the columns span three dexterous rotation tasks on the LEAP hand.</p>
         </div>
 
-        <div class="task-videos" aria-labelledby="task-videos-title">
-          <h3 id="task-videos-title">Task Videos</h3>
-          <p class="table-intro">Reserved windows for six task demonstrations. Each clip will be added in its original aspect ratio when it is available.</p>
-          <!-- Replace each placeholder with a native video element when its task clip is ready. -->
-          <div class="video-grid">
-            <article class="video-card">
-              <div class="video-frame" data-video-slot="unscrew-seen">
-                <div class="video-placeholder" aria-label="Reserved video for Unscrew Cap seen objects">Video coming soon</div>
-              </div>
-              <h4>Unscrew Cap</h4>
-              <p>Seen objects</p>
-            </article>
-            <article class="video-card">
-              <div class="video-frame" data-video-slot="unscrew-unseen">
-                <div class="video-placeholder" aria-label="Reserved video for Unscrew Cap unseen objects">Video coming soon</div>
-              </div>
-              <h4>Unscrew Cap</h4>
-              <p>Unseen objects</p>
-            </article>
-            <article class="video-card">
-              <div class="video-frame" data-video-slot="rotate-seen">
-                <div class="video-placeholder" aria-label="Reserved video for Rotate Object seen objects">Video coming soon</div>
-              </div>
-              <h4>Rotate Object</h4>
-              <p>Seen objects</p>
-            </article>
-            <article class="video-card">
-              <div class="video-frame" data-video-slot="rotate-unseen">
-                <div class="video-placeholder" aria-label="Reserved video for Rotate Object unseen objects">Video coming soon</div>
-              </div>
-              <h4>Rotate Object</h4>
-              <p>Unseen objects</p>
-            </article>
-            <article class="video-card">
-              <div class="video-frame" data-video-slot="faucet-seen">
-                <div class="video-placeholder" aria-label="Reserved video for Turn Faucet seen objects">Video coming soon</div>
-              </div>
-              <h4>Turn Faucet</h4>
-              <p>Seen objects</p>
-            </article>
-            <article class="video-card">
-              <div class="video-frame" data-video-slot="faucet-unseen">
-                <div class="video-placeholder" aria-label="Reserved video for Turn Faucet unseen objects">Video coming soon</div>
-              </div>
-              <h4>Turn Faucet</h4>
-              <p>Unseen objects</p>
-            </article>
-          </div>
-        </div>
       </section>
 
       <section class="container section" aria-labelledby="hardware-title">
@@ -333,7 +368,7 @@
         </div>
         <div class="real-videos" aria-labelledby="real-videos-title">
           <h3 id="real-videos-title">Successful Real-World Videos</h3>
-          <p class="table-intro">Select a task to view its successful closed-loop execution on the physical LEAP Hand. The corrected dual-view layout places the upright overhead view on the left and the front view on the right.</p>
+          <p class="table-intro">Select a task to view its successful closed-loop execution on the physical LEAP Hand. All actions are displayed at the original speed, at a frequency of 20 Hz.</p>
           <div class="task-video-selector">
             <label for="real-task-video-select">Choose a task</label>
             <select id="real-task-video-select">
@@ -348,13 +383,11 @@
               Your browser does not support embedded video.
             </video>
           </div>
-          <p id="real-task-video-status" class="task-video-status" aria-live="polite">Unscrew Cap selected.</p>
         </div>
       </section>
 
-      <section class="container citation" aria-labelledby="citation-title">
+      <!-- <section class="container citation" aria-labelledby="citation-title">
         <h2 id="citation-title">Citation</h2>
-        <p>Archival citation information will be released after review. The current anonymous citation can be copied below.</p>
         <div class="citation-box">
           <pre id="citation-text">@misc{dexmani2027,
   title = {DexMani: Human-Derived Manipulability Guidance for Dexterous Rotation},
@@ -364,7 +397,7 @@
 }</pre>
           <button type="button" data-copy-target="citation-text">Copy</button>
         </div>
-      </section>
+      </section> -->
     </main>
 
     <footer class="footer container">

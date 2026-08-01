@@ -20,7 +20,7 @@ const realTaskVideoSelect = document.getElementById('real-task-video-select');
 const realTaskVideoPlayer = document.getElementById('real-task-video-player');
 const realTaskVideoStatus = document.getElementById('real-task-video-status');
 
-if (realTaskVideoSelect && realTaskVideoPlayer && realTaskVideoStatus) {
+if (realTaskVideoSelect && realTaskVideoPlayer) {
   realTaskVideoSelect.addEventListener('change', () => {
     const selectedTask = realTaskVideoSelect.selectedOptions[0];
     if (!selectedTask) return;
@@ -29,6 +29,8 @@ if (realTaskVideoSelect && realTaskVideoPlayer && realTaskVideoStatus) {
     realTaskVideoPlayer.pause();
     realTaskVideoPlayer.src = selectedTask.value;
     realTaskVideoPlayer.load();
-    realTaskVideoStatus.textContent = `${selectedTask.textContent.trim()} selected.`;
+    if (realTaskVideoStatus) {
+      realTaskVideoStatus.textContent = `${selectedTask.textContent.trim()} selected.`;
+    }
   });
 }
